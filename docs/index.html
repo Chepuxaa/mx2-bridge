@@ -17,6 +17,16 @@
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <defs>
+    <!-- Neutralise the dark green cast of the top view in sRGB, keeping pad colours. -->
+    <filter id="studio-neutral" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="1.58" intercept=".009"/>
+        <feFuncG type="linear" slope="1.51" intercept="-.005"/>
+        <feFuncB type="linear" slope="1.48" intercept=".011"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
   <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
@@ -38,55 +48,60 @@
 </div></header>
 <main id="top">
   <section class="hero">
-    <div class="intro">
-      <h1>Traktor MX2 <span data-t="for">for</span> <em>djay Pro</em></h1>
-      <p data-t="lead">Control two decks, remix stems and see every cue light up on your MX2.</p>
-      <div class="actions">
-        <a class="primary" href="https://github.com/Chepuxaa/mx2-bridge/releases/latest/download/MX2-Bridge-Setup.exe"><svg><use href="#down"/></svg><span data-t="download">Download for Windows</span></a>
-        <a class="secondary" href="#controller"><span data-t="explore">Explore controls</span><svg><use href="#arr"/></svg></a>
+    <div class="wrap showcase">
+      <div class="intro">
+        <h1>Traktor MX2<br><span data-t="for">for</span> <span class="djay">djay Pro</span></h1>
+        <p data-t="lead">Connect your MX2 to djay Pro on Windows. Control both decks, Neural Mix and effects directly from the hardware.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/Chepuxaa/mx2-bridge/releases/latest/download/MX2-Bridge-Setup.exe"><svg><use href="#win"/></svg><span data-t="download">Download for Windows</span></a>
+          <a class="secondary" href="#setup"><span data-t="setup">Setup</span><svg><use href="#arr"/></svg></a>
+        </div>
+        <a class="release" href="https://github.com/Chepuxaa/mx2-bridge/releases/latest"><span class="version">v2.3.10</span><i></i>Windows 11 x64<i></i><span id="size">2.8 MB</span></a>
       </div>
-      <a class="release" href="https://github.com/Chepuxaa/mx2-bridge/releases/latest"><svg><use href="#win"/></svg>Windows 11 x64 <i></i><span class="version">v2.3.10</span><i></i><span id="size">2.8 MB</span></a>
-    </div>
-    <div class="stage">
-      <canvas id="wave" aria-hidden="true"></canvas>
-      <div class="unit">
-        <div class="floor"></div>
-        <div class="hardware"><img src="assets/mx2.png" alt="Traktor MX2" width="1800" height="1800" fetchpriority="high"></div>
-        <div class="strip"></div>
-        <div class="meters" aria-hidden="true"><i></i><i></i></div>
+      <div class="gallery">
+        <div class="studio">
+          <figure class="angle"><img src="assets/angle.png" fetchpriority="high" alt="Traktor MX2"></figure>
+          <figure class="face" hidden><img src="assets/face.png" alt="Traktor MX2"></figure>
+          <figure class="side" hidden><img src="assets/side.png" alt="Traktor MX2"></figure>
+        </div>
+        <div class="pager">
+          <button id="prev" aria-label="Previous / Назад"><svg><use href="#arr"/></svg></button>
+          <div class="slides"></div>
+          <button id="next" aria-label="Next / Далее"><svg><use href="#arr"/></svg></button>
+        </div>
       </div>
     </div>
   </section>
   <section class="wrap block" id="controller">
     <div class="heading">
-      <div><h2 data-t="mapTitle">Controller map</h2><p data-t="mapHelp">Pick a section. Hold Shift on your keyboard or use the switch.</p></div>
+      <div class="tabs"><button id="showMap" data-t="mapTitle" aria-pressed="true">Controls</button><button id="showLight" data-t="lights" aria-pressed="false">Lighting</button></div>
       <button id="shift" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 12 12 3l9 9h-5v8H8v-8Z"/></svg>SHIFT<span></span></button>
     </div>
     <div class="mapper">
       <div class="diagram">
-        <div class="unit" id="mapUnit">
-          <div class="hardware"><img src="assets/mx2.png" alt="Traktor MX2" width="1800" height="1800" loading="lazy"></div>
-          <div id="spots"></div>
+        <div class="device">
+          <div class="rail" id="railA"></div><div class="rail" id="railB"></div>
+          <div class="unit" id="mapUnit">
+            <div class="hardware"><img src="assets/top.png" alt="Traktor MX2"></div>
+            <div id="spots"></div>
+            <div class="vu left"></div><div class="vu right"></div><div class="clip"></div>
+          </div>
         </div>
-        <div id="zones" role="group" aria-label="Controls"></div>
+        <p data-t="mapHelp">Select a control on the MX2 to see its function.</p>
       </div>
       <div class="reading">
-        <div class="section-name"><span id="index"></span><h3 id="zoneName"></h3><span id="layer">SHIFT</span></div>
-        <dl id="assignments" aria-live="polite"></dl>
+        <div class="mapInfo">
+          <div class="selector"><select id="zones" aria-label="Section / Секция"></select></div>
+          <dl id="assignments"></dl>
+        </div>
+        <div id="lighting" hidden>
+          <div id="modes" role="group" aria-label="Lighting"></div>
+          <p id="lightText" aria-live="polite"></p>
+          <button id="clipTest" data-t="test">Test CLIP</button>
+        </div>
       </div>
     </div>
     <a class="more guide" href="https://github.com/Chepuxaa/mx2-bridge/blob/main/docs/Guide.en.md"><svg><use href="#book"/></svg><span data-t="guide">Full control guide</span><svg><use href="#ext"/></svg></a>
-  </section>
-  <section class="block glow" id="lighting">
-    <div class="wrap"><h2 data-t="ledTitle">See the underglow</h2>
-      <p data-t="ledHelp">Preview the six LEDs on each side of the controller.</p>
-      <div id="modes" role="group" aria-label="Lighting"></div>
-      <div class="front">
-        <div class="shell"><img src="assets/front.png" alt="MX2" width="1800" height="1800" loading="lazy"></div>
-        <div id="pixels" aria-hidden="true"></div>
-      </div>
-      <p id="lightText" aria-live="polite"></p>
-    </div>
   </section>
   <section class="wrap block split" id="setup">
     <div><h2 data-t="setTitle">Get connected</h2>

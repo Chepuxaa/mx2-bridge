@@ -3,11 +3,11 @@ const all = s => [...document.querySelectorAll(s)];
 const words = {
   map: ['Controller','Пульт'], lights: ['Lighting','Подсветка'], setup: ['Setup','Установка'],
   for: ['for','для'],
-  lead: ['Scratch, mix stems and trigger effects with native HID control and RGB feedback.', 'Скретч, управление стемами и эффектами через Native HID с RGB-подсветкой.'],
+  lead: ['MX2 Bridge connects your controller to djay Pro on Windows. Mix on two decks with Neural Mix, effects and RGB feedback.', 'Управляй обеими деками, стемами и эффектами в djay Pro на Windows. MX2 Bridge передаёт команды и обновляет подсветку пульта.'],
   download: ['Download for Windows','Скачать для Windows'], explore: ['Explore controls','Изучить пульт'],
-  mapTitle: ['Controller map','Карта пульта'], mapHelp: ['Pick a section. Hold Shift on your keyboard or use the switch.', 'Выбери секцию. Зажми Shift на клавиатуре или нажми переключатель.'],
+  test:['Test CLIP','Проверить CLIP'], mapTitle: ['Controls','Управление'], mapHelp: ['Select a control or hold Shift to explore shortcuts.', 'Выбери элемент на пульте. Удерживай Shift, чтобы увидеть сочетания.'],
   guide: ['Full control guide','Полное руководство'],
-  ledTitle: ['See the underglow','Подсветка корпуса'], ledHelp: ['Preview the six LEDs on each side of the controller.', 'Посмотри, как работают шесть светодиодов с каждой стороны.'],
+  ledTitle: ['See the underglow','Подсветка корпуса'], ledHelp: ['Simulation · Six LEDs on each side and two nine-segment level meters.', 'По шесть светодиодов с каждого бока. В центре — шкалы уровня дек A и B.'],
   setTitle: ['Get connected','Подключение'], release: ['Release notes & checksum','Релиз и контрольная сумма'],
   issue: ['Report an issue','Сообщить о проблеме'],
   about: ['An independent project by Chepuxaa. Unaffiliated with Native Instruments or Algoriddim.', 'Независимый проект Chepuxaa. Native Instruments и Algoriddim не участвуют в разработке.']
@@ -46,39 +46,144 @@ function makeButton(group,action){
   $(group).append(button);
   return button;
 }
-zones.forEach(({at},i)=>{
-  const choose=()=>{zone=i; mapping()};
-  makeButton('#zones',choose);
-  at.forEach(([x,y])=>{
-    const button=makeButton('#spots',choose);
-    button.style.left=x+'%';
-    button.style.top=y+'%';
-    button.dataset.zone=i;
-    button.textContent=i+1;
+
+let view=0;
+const slides=all('.studio figure');
+function gallery(n){
+  view=(n+slides.length)%slides.length;
+  slides.forEach((s,i)=>s.hidden=i!==view);
+  all('.slides button').forEach((b,i)=>select(b,i===view));
+}
+slides.forEach((s,i)=>makeButton('.slides',()=>gallery(i)).setAttribute('aria-label','MX2 · '+(i+1)));
+$('#next').onclick=()=>gallery(view+1);
+$('#prev').onclick=()=>gallery(view-1);
+gallery(0);
+let touchX;
+$('.studio').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+$('.studio').addEventListener('touchend',e=>{const delta=touchX-e.changedTouches[0].clientX;if(Math.abs(delta)>50)gallery(view+Math.sign(delta))});
+
+// Hit areas follow the actual 1400 × 788 top view, cropped to 1007 × 640.
+// Coordinates are centres in the uncropped image. All drawing uses the same scale.
+let focused=0, lightTab=false;
+const hitAreas=[];
+const px=(n,span)=>n/span*100+'%';
+function hit(z,r,x,y,w,h=w,round=h===w){
+  const button=makeButton('#spots',()=>{
+    if(lightTab)openTab(false);
+    if(z<0){locked=!locked;mapping();return}
+    zone=z;focused=r;mapping();
   });
+  const a={z,r,button};
+  hitAreas.push(a);
+  button.tabIndex=-1;
+  button.style.cssText='left:'+px(x-196,1007)+';top:'+px(y-74,640)+';width:'+px(w,1007)+';height:'+px(h,640)+';border-radius:'+(round?'50%':'4px');
+}
+for(const offset of [0,616]){
+  const area=(z,r,x,...rest)=>hit(z,r,x+offset,...rest);
+  area(0,0,391,366,309);
+  area(0,0,528,244,34);area(0,0,553,280,34);
+  area(0,1,243,598,58);area(0,1,243,667,58);
+  area(0,2,228,280,34);area(0,3,255,244,34);
+  area(-1,0,243,526,51,25);
+  for(let n=0;n<4;n++){
+    const x=315.5+n*50.3;
+    area(1,n,x,600,46,23);
+    for(const y of [639,678])area(1,0,x,y,46,35);
+    const fx=243+n*59.2;
+    area(4,n?1:0,fx,113,44);area(4,n?1:0,fx,164,44);
+  }
+  area(2,0,315,556,45);area(2,1,466,556,45);area(2,2,391,556,48,25);
+  area(3,0,524,150,56);area(3,1,524,103,60,24);area(3,2,508,198,28,24);area(3,3,540,198,28,24);
+  area(7,0,539,628,44,140);area(7,1,539,526,60,24);
+}
+for(const x of [628,770]){
+  hit(4,2,x,162,55,24);
+  hit(5,0,x,582,44,111);
+  for(const y of [113,210,270,330])hit(5,1,x,y,44);
+  hit(5,3,x,490,51,25);
+  hit(6,2,x,392,44);hit(6,2,x,441,44);
+}
+hit(5,0,699,678,106,38);
+hit(5,2,699,113,44);hit(5,2,699,154,16);
+hit(5,3,699,270,44);hit(5,3,699,330,44);
+hit(5,5,699,490,35);
+for(const x of [676,722])hit(5,4,x,189,19,88);
+hit(6,0,699,403,54,54,false);hit(6,1,699,444,53,24);
+const channelMeters=all('.vu').map(v=>{
+  const lamps=[];
+  for(let i=0;i<9;i++){
+    const dot=el('i');
+    dot.style.top=px(224.5-74-i*8.9,640);
+    v.append(dot);lamps.push(dot);
+  }
+  return lamps;
 });
+function level(side,n){
+  channelMeters[side].forEach((lamp,i)=>lamp.classList.toggle('on',i<n));
+}
+function highlight(row){
+  hitAreas.forEach(({z,r,button})=>{
+    button.classList.toggle('target',(z===zone&&r===row)||(z===-1&&(locked||held))||(zone===7&&row===2&&z===7&&r===1));
+  });
+  all('#assignments button').forEach((btn,i)=>select(btn,row===i));
+}
 function mapping(){
   const shift=locked||held;
-  $('#controller').classList.toggle('shifted',shift);
   select($('#shift'),shift);
-  all('#spots button').forEach(b=>{
-    select(b,+b.dataset.zone===zone);
-    const label=t(zones[b.dataset.zone].title);
-    b.title=label;
-    b.setAttribute('aria-label',label);
+  $('#zones').value=zone;
+  hitAreas.forEach(({z,r,button})=>{
+    button.title=z<0?'SHIFT':zones[z].rows[r][0];
+    button.setAttribute('aria-label',button.title);
   });
-  all('#zones button').forEach((b,i)=>{
-    select(b,i===zone);
-    b.replaceChildren(el('b',i+1),t(zones[i].title));
-  });
-  $('#index').textContent='0'+(zone+1);
-  $('#zoneName').textContent=t(zones[zone].title);
-  $('#assignments').replaceChildren(...zones[zone].rows.map(([name,normal,extra])=>{
+  $('#assignments').replaceChildren(...zones[zone].rows.map(([name,normal,extra],i)=>{
     const row=el('div'), hasShift=shift&&extra;
-    row.append(el('dt',(hasShift?'SHIFT + ':'')+name), el('dd',t(hasShift?extra:normal)));
+    const label=el('dt'),key=el('button',(hasShift?'SHIFT + ':'')+name);
+    label.append(key);
+    row.append(label,el('dd',t(hasShift?extra:normal)));
+    row.addEventListener('mouseenter',()=>highlight(i));
+    row.addEventListener('mouseleave',()=>highlight(focused));
+    key.addEventListener('focus',()=>highlight(i));
+    row.onclick=()=>{focused=i;highlight(i)};
     return row;
   }));
+  highlight(focused);
 }
+function openTab(light){
+  lightTab=light;
+  $('#lighting').hidden=!light;
+  $('.mapInfo').hidden=light;
+  $('#shift').hidden=light;
+  $('#controller').classList.toggle('lightTab',light);
+  select($('#showMap'),!light);
+  select($('#showLight'),light);
+  $('.diagram p').textContent=t(words[light?'ledHelp':'mapHelp']);
+  paintLights(140);
+  watchNav();
+}
+$('#zones').onchange=e=>{zone=Number(e.target.value);focused=0;mapping()};
+function switchTab(light){
+  const hash=light?'#lighting':'#controller';
+  if(location.hash!==hash)try{history.replaceState(null,'',hash)}catch{}
+  openTab(light);
+}
+$('#showMap').onclick=()=>switchTab(false);
+$('#showLight').onclick=()=>switchTab(true);
+function visit(light){
+  openTab(light);
+  $('#controller').scrollIntoView();
+}
+function follow(){
+  if(['#lighting','#controller'].includes(location.hash))visit(location.hash==='#lighting');
+}
+window.addEventListener('hashchange',follow);
+for(const a of all('nav a').slice(0,2)){
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    if(location.hash!==a.hash)try{history.pushState(null,'',a.hash)}catch{}
+    visit(a.hash==='#lighting');
+  });
+}
+
 $('#shift').onclick=()=>{locked=!locked;mapping()};
 function hold(value){if(value!==held){held=value;mapping()}}
 window.addEventListener('keydown',e=>{if(e.key==='Shift')hold(true)});
@@ -91,7 +196,7 @@ function lighting(){
     select(btn,i===mode);
   });
   $('#lightText').textContent=t(modes[mode][1]);
-  paintLights(120);
+  paintLights(140);
 }
 function translate(code){
   lang=Number(code==='ru');
@@ -100,7 +205,8 @@ function translate(code){
   all('[data-t]').forEach(n=>n.textContent=t(words[n.dataset.t]));
   all('.language button').forEach(b=>select(b,b.lang===document.documentElement.lang));
   $('.guide').href='https://github.com/Chepuxaa/mx2-bridge/blob/main/docs/Guide.'+document.documentElement.lang+'.md';
-  $('#zones').setAttribute('aria-label',t(words.map));
+  $('#zones').replaceChildren(...zones.map((z,i)=>new Option(t(z.title),i)));
+  openTab(lightTab);
   $('#modes').setAttribute('aria-label',t(words.lights));
   const open=all('details').map(n=>n.open);
   $('#steps').replaceChildren(...steps.map(([title,text])=>{
@@ -124,7 +230,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('#hamburger'))toggleN
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleNav(false)});
 const watchNav=()=>{
   const links=all('nav a');
-  const current=links.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.38).pop();
+  let current=links.filter(a=>a.hash!=='#lighting'&&$(a.hash).getBoundingClientRect().top<=innerHeight*.38).pop();
+  if(current===links[0]&&lightTab)current=links[1];
   links.forEach(a=>a.classList.toggle('active',a===current));
 };
 window.addEventListener('scroll',watchNav,{passive:true});
@@ -145,89 +252,60 @@ async function release(){
     bytes=exe.size;sizeLabel();
   }catch{}
 }
-// The page previews the LED states locally. It never requests device access.
-const pixels=Array.from({length:12},()=>{
-  const pixel=el('i');$('#pixels').append(pixel);return pixel;
-});
+
+// LED demo uses the same nine dB thresholds and six positions per rail as the bridge.
+// The two levels are synthetic. This page never connects to MIDI, USB or audio.
+const rails=all('.rail');
+const thresholds=[-48,-30,-21,-15,-12,-9,-6,-3,0];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let clipTimer;
+$('#clipTest').onclick=()=>{
+  clearTimeout(clipTimer);$('.clip').classList.add('on');
+  clipTimer=setTimeout(()=>$('.clip').classList.remove('on'),850);
+};
 function paintLights(ms){
-  pixels.forEach((pixel,i)=>{
-    const x=i<6?5-i:i-6;
-    let color='#194cff';
-    if(mode===1){
-      const offset=x-(2.5+2.7*Math.sin(ms/430));
-      color='hsl(224 100% '+(55+45*Math.exp(-offset*offset))+ '%)';
+  const time=ms/1000;
+  const effect=lightTab?mode:0;
+  rails.forEach((side,d)=>{
+    const phase=time*2+d*.23;
+    const db=-18+5*Math.sin(phase*1.6)+15*Math.exp(-(phase%1)*3.9);
+    level(d,thresholds.filter(v=>v<=db).length);
+    for(let index=0;index<6;index++){
+      const x=d?index:5-index;
+      let color='#1e57ff';
+      if(effect===1){
+        const trail=x-2.5-2.7*Math.sin(time*2.7);
+        color='hsl(226 100% '+(55+45*Math.exp(-trail*trail*.8))+'%)';
+      }else if(effect===2||effect===3){
+        const loop=effect===2;
+        const pos=loop?index-time*3:x+time*8;
+        const diff=((pos%6)+6)%6;
+        // Periodic, smooth peaks eliminate hard starts at the end of the six-LED sequence.
+        const w=Math.pow((1+Math.cos(diff*Math.PI/3))/2,1.8);
+        const power=.12+.88*w;
+        color=loop?'rgb(8 247 146 / '+power+')':'rgb(255 37 34 / '+power+')';
+      }else if(effect===4&&ms%1000<350) color='#ff2211';
+      const property='--l'+index;
+      if(side.style.getPropertyValue(property)!==color)side.style.setProperty(property,color);
     }
-    if(mode===2||mode===3){
-      const pos=mode===2?ms*3/1000:-ms/125;
-      const d=(x-pos+600000)%6;
-      const v=1-Math.min(d,6-d)/3;
-      color='hsl('+(mode===2?149:3)+' 100% '+(21+38*v*v)+'%)';
-    }
-    if(mode===4&&ms%1000<350) color='#ff2211';
-    pixel.style.setProperty('--led',color);
   });
 }
-const canvas=$('#wave'), ctx=canvas.getContext('2d');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let width,height,scale;
-function resize(){
-  width=canvas.clientWidth;
-  height=canvas.clientHeight;
-  scale=Math.min(2,window.devicePixelRatio||1);
-  canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
-  drawWave(0);
-}
-function drawWave(ms){
-  const time=ms/4000;
-  ctx.setTransform(scale*width,0,0,scale*height,0,0);
-  ctx.clearRect(0,0,1,1);
-  ctx.globalCompositeOperation='lighter';
-  // A pair of fine amber ribbons tucks behind the controller.
-  for(let side=0;side<2;side++){
-    ctx.save();
-    if(side){ctx.translate(1,0);ctx.scale(-1,1)}
-    const g=ctx.createLinearGradient(0,0,.4,0);
-    g.addColorStop(0,'#ffb024');g.addColorStop(.14,'#ff930e');
-    g.addColorStop(.26,'#c46706');g.addColorStop(1,'#37160000');
-    ctx.strokeStyle=g;
-    for(let i=0;i<60;i++){
-      const u=i/59,sway=Math.sin(time+side*2+u*1.6);
-      const a=.044*sway;
-      ctx.globalAlpha= .17+.4*Math.pow(1-u,6)+.17*Math.pow(u,6);
-      ctx.lineWidth=(i===0?1.55:.88)/height;
-      ctx.beginPath();
-      ctx.moveTo(-.09,.49+.40*u);
-      ctx.bezierCurveTo(.032,.66-.22*u+a,.024,.09+.49*u+a,.122,.39+.10*u+a);
-      ctx.bezierCurveTo(.227,.74-.25*u,.23,.24+.53*u+a,.45,.51);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-}
-let animatedHero=true, animatedLights=false, last=0, frame;
+let seen=false, last=0, frame;
 function animate(ms){
   frame=null;
-  if(document.hidden||reduce.matches)return;
-  if(ms-last>40){
-    if(animatedHero)drawWave(ms);
-    if(animatedLights&&mode)paintLights(ms);
-    last=ms;
-  }
-  if(animatedHero||(animatedLights&&mode))startAnimation();
+  if(!seen||document.hidden||reduce.matches)return;
+  const moving=lightTab&&mode>=1&&mode<=3;
+  if(moving||ms-last>=32){paintLights(ms);last=ms}
+  startAnimation();
 }
 function startAnimation(){if(!frame)frame=requestAnimationFrame(animate)}
 const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries){
-    if(entry.target===canvas)animatedHero=entry.isIntersecting;
-    else animatedLights=entry.isIntersecting;
-  }
+  seen=entries[0].isIntersecting;
   startAnimation();
 });
-observer.observe(canvas);observer.observe($('#pixels'));
-$('#modes').addEventListener('click',startAnimation);
+observer.observe($('#mapUnit'));
 document.addEventListener('visibilitychange',startAnimation);
-reduce.addEventListener('change',()=>{paintLights(120);startAnimation()});
-new ResizeObserver(resize).observe(canvas);
+reduce.addEventListener('change',()=>{paintLights(140);startAnimation()});
 let initial=navigator.language.startsWith('ru')?'ru':'en';
 try{initial=localStorage.getItem('mx2.lang')||initial}catch{}
-translate(initial);resize();release();
+translate(initial);follow();release();

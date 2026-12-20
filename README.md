@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://chepuxaa.github.io/mx2-bridge/"><strong>Website</strong></a> &nbsp; · &nbsp;
   <a href="https://github.com/Chepuxaa/mx2-bridge/releases/latest/download/MX2-Bridge-Setup.exe"><strong>Download Windows installer</strong></a> &nbsp; · &nbsp;
   <a href="https://github.com/Chepuxaa/mx2-bridge/releases">Release notes</a> &nbsp; · &nbsp;
   <a href="docs/Guide.en.md"><strong>English guide</strong></a> &nbsp; · &nbsp;
@@ -36,7 +37,7 @@ Setup backs up the djay preferences beside the original file before changing the
 
 ## At the decks
 
-The [full control guide](docs/Guide.en.md) covers [track search and preview](docs/Guide.en.md#library-and-track-loading), [upper FX](docs/Guide.en.md#upper-fx-units), [Mixer FX](docs/Guide.en.md#mixer-fx), [headphone cueing](docs/Guide.en.md#main-headphones-and-mic) and [lighting](docs/Guide.en.md#startup-and-lighting).
+Try the [interactive controller map](https://chepuxaa.github.io/mx2-bridge/#controller) and [lighting preview](https://chepuxaa.github.io/mx2-bridge/#lighting) in your browser. The [full control guide](docs/Guide.en.md) covers [track search and preview](docs/Guide.en.md#library-and-track-loading), [upper FX](docs/Guide.en.md#upper-fx-units), [Mixer FX](docs/Guide.en.md#mixer-fx), [headphone cueing](docs/Guide.en.md#main-headphones-and-mic) and [lighting](docs/Guide.en.md#startup-and-lighting).
 
 | Control | Action | Second gesture |
 | --- | --- | --- |
