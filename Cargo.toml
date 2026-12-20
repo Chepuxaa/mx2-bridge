@@ -1,0 +1,14 @@
+[package]
+name = "mx2-bridge"
+version = "2.3.10"
+edition = "2021"
+publish = false
+default-run = "mx2-bridge"
+
+[lib]
+name = "mx2_check"
+
+[profile.release]
+opt-level = 2
+strip = "symbols"
+panic = "abort"
