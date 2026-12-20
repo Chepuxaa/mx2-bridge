@@ -1,0 +1,48 @@
+<svg width="1600" height="220" viewBox="0 0 1600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MX2 Bridge">
+<title>MX2 Bridge</title>
+<defs>
+<linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop stop-color="#FFE35B"/>
+<stop offset="1" stop-color="#FFAD1D"/>
+</linearGradient>
+<linearGradient id="amber" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop stop-color="#FF9600"/>
+<stop offset="1" stop-color="#FFCF43"/>
+</linearGradient>
+</defs>
+<g transform="translate(17 15) scale(1)">
+<g transform="translate(0 0) scale(1.48)">
+<path fill="url(#gold)" d="M 89.68 28.54 A 46 46 0 1 0 48 94 L 86 54 L 61.6 70.15 A 26 26 0 1 1 73.96 46.5 Z"/>
+<circle cx="48" cy="48" r="6.6" fill="#FFFFFF"/>
+<g transform="rotate(180 80 64)">
+<path fill="url(#amber)" d="M 89.68 28.54 A 46 46 0 1 0 48 94 L 86 54 L 61.6 70.15 A 26 26 0 1 1 73.96 46.5 Z"/>
+<circle cx="48" cy="48" r="6.6" fill="#FFFFFF"/>
+</g>
+</g>
+<g transform="translate(300 35) scale(1)">
+<path fill="#FFFFFF" d="M0 119V0H30.9L86.5 114.2L142.3 0H173V119H158V11.5H153.2L101.2 119H71.9L19.6 11.5H15V119Z M189 0H210L263.7 54.4L318.5 0H339L279.5 59.7L339 119H318.2L263.8 64.8L210 119H188.6L248 59.7Z M351 35.6V16.4C368.4 4.3 387.9 -3 413.4 -3C445.3 -3 463.8 10.1 463.8 32.6C463.8 63.5 429.7 83.3 374 106.3H467.8V119H350.7V106.4C416 82.4 447.3 64.5 447.3 35.7C447.3 18.9 434.4 9.5 411.8 9.5C390.2 9.5 369.5 18.9 351 35.6Z"/>
+<g transform="translate(526 0) scale(1)">
+<g fill="#FFFFFF" fill-rule="evenodd">
+<g transform="translate(0 0) scale(1)">
+<path d="M0 0H73C100 0 114 10 114 29.5C114 44 106 53 92 56.5C109 59 119 69 119 86C119 107 104 119 75 119H0ZM15 13V51H72C90 51 99 44 99 31C99 19 90 13 72 13ZM15 64V106H75C95 106 103.5 99 103.5 84C103.5 71 94 64 74 64Z"/>
+</g>
+<g transform="translate(140 0) scale(1)">
+<path d="M0 119V0H73C104 0 120 12 120 36C120 56 107 69 82 71L124 119H104L63 72H15V119ZM15 13V59H73C94 59 104.5 51 104.5 36C104.5 20 94 13 73 13Z"/>
+</g>
+<g transform="translate(284 0) scale(1)">
+<path d="M0 0H15V119H0Z"/>
+</g>
+<g transform="translate(326 0) scale(1)">
+<path d="M0 0H57C102 0 126 21 126 59C126 98 102 119 57 119H0ZM15 13V106H57C93 106 110 90 110 59C110 29 92 13 57 13Z"/>
+</g>
+<g transform="translate(469 0) scale(1)">
+<path d="M134 36H117C111 19 95 11 69 11C35 11 16 28 16 59.5C16 90 35 108 69 108C101 108 119 93 120 69H66V56H135V119H123L122 97C112 113 94 121 67 121C25 121 0 98 0 59.5C0 21 25 -2 69 -2C103 -2 127 11 134 36Z"/>
+</g>
+<g transform="translate(628 0) scale(1)">
+<path d="M0 0H109V13H15V51H104V64H15V106H110V119H0Z"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>
