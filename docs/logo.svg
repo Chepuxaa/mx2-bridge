@@ -9,24 +9,8 @@
 <stop stop-color="#FF9600"/>
 <stop offset="1" stop-color="#FFCF43"/>
 </linearGradient>
-<linearGradient id="tile" x1="0%" y1="0%" x2="0%" y2="100%">
-<stop stop-color="#303133"/>
-<stop offset="1" stop-color="#0B0C0D"/>
-</linearGradient>
-<linearGradient id="panel" x1="0%" y1="0%" x2="0%" y2="100%">
-<stop stop-color="#202123"/>
-<stop offset="1" stop-color="#0F1011"/>
-</linearGradient>
-<linearGradient id="deepGold" x1="0%" y1="0%" x2="0%" y2="100%">
-<stop stop-color="#FFCA26"/>
-<stop offset="1" stop-color="#FD9300"/>
-</linearGradient>
-<linearGradient id="deepAmber" x1="0%" y1="0%" x2="0%" y2="100%">
-<stop stop-color="#F07A00"/>
-<stop offset="1" stop-color="#FFAB13"/>
-</linearGradient>
 </defs>
-<rect width="1800" height="410" rx="0" fill="url(#panel)"/>
+<rect width="1800" height="410" rx="0" fill="#000000"/>
 <g transform="translate(116 110) scale(1)">
 <g transform="translate(0 0) scale(1.48)">
 <path fill="url(#gold)" d="M 89.68 28.54 A 46 46 0 1 0 48 94 L 86 54 L 61.6 70.15 A 26 26 0 1 1 73.96 46.5 Z"/>
@@ -37,9 +21,9 @@
 </g>
 </g>
 <g transform="translate(300 35) scale(1)">
-<path fill="#FAFAFB" d="M0 119V0H30.9L86.5 114.2L142.3 0H173V119H158V11.5H153.2L101.2 119H71.9L19.6 11.5H15V119Z M189 0H210L263.7 54.4L318.5 0H339L279.5 59.7L339 119H318.2L263.8 64.8L210 119H188.6L248 59.7Z M351 35.6V16.4C368.4 4.3 387.9 -3 413.4 -3C445.3 -3 463.8 10.1 463.8 32.6C463.8 63.5 429.7 83.3 374 106.3H467.8V119H350.7V106.4C416 82.4 447.3 64.5 447.3 35.7C447.3 18.9 434.4 9.5 411.8 9.5C390.2 9.5 369.5 18.9 351 35.6Z"/>
+<path fill="#FFFFFF" d="M0 119V0H30.9L86.5 114.2L142.3 0H173V119H158V11.5H153.2L101.2 119H71.9L19.6 11.5H15V119Z M189 0H210L263.7 54.4L318.5 0H339L279.5 59.7L339 119H318.2L263.8 64.8L210 119H188.6L248 59.7Z M351 35.6V16.4C368.4 4.3 387.9 -3 413.4 -3C445.3 -3 463.8 10.1 463.8 32.6C463.8 63.5 429.7 83.3 374 106.3H467.8V119H350.7V106.4C416 82.4 447.3 64.5 447.3 35.7C447.3 18.9 434.4 9.5 411.8 9.5C390.2 9.5 369.5 18.9 351 35.6Z"/>
 <g transform="translate(526 0) scale(1)">
-<g fill="#FAFAFB" fill-rule="evenodd">
+<g fill="#FFFFFF" fill-rule="evenodd">
 <g transform="translate(0 0) scale(1)">
 <path d="M0 0H73C100 0 114 10 114 29.5C114 44 106 53 92 56.5C109 59 119 69 119 86C119 107 104 119 75 119H0ZM15 13V51H72C90 51 99 44 99 31C99 19 90 13 72 13ZM15 64V106H75C95 106 103.5 99 103.5 84C103.5 71 94 64 74 64Z"/>
 </g>

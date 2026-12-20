@@ -9,25 +9,9 @@
 <stop stop-color="#FF9600"/>
 <stop offset="1" stop-color="#FFCF43"/>
 </linearGradient>
-<linearGradient id="tile" x1="0%" y1="0%" x2="0%" y2="100%">
-<stop stop-color="#303133"/>
-<stop offset="1" stop-color="#0B0C0D"/>
-</linearGradient>
-<linearGradient id="panel" x1="0%" y1="0%" x2="0%" y2="100%">
-<stop stop-color="#202123"/>
-<stop offset="1" stop-color="#0F1011"/>
-</linearGradient>
-<linearGradient id="deepGold" x1="0%" y1="0%" x2="0%" y2="100%">
-<stop stop-color="#FFCA26"/>
-<stop offset="1" stop-color="#FD9300"/>
-</linearGradient>
-<linearGradient id="deepAmber" x1="0%" y1="0%" x2="0%" y2="100%">
-<stop stop-color="#F07A00"/>
-<stop offset="1" stop-color="#FFAB13"/>
-</linearGradient>
 </defs>
-<rect width="200" height="200" rx="45" fill="url(#tile)"/>
-<g transform="translate(16.799999999999997 33.44) scale(1.04)">
+<rect width="200" height="200" rx="45" fill="#000000"/>
+<g transform="translate(16.8 33.44) scale(1.04)">
 <path fill="url(#gold)" d="M 89.68 28.54 A 46 46 0 1 0 48 94 L 86 54 L 61.6 70.15 A 26 26 0 1 1 73.96 46.5 Z"/>
 <circle cx="48" cy="48" r="6.6" fill="#FFFFFF"/>
 <g transform="rotate(180 80 64)">
